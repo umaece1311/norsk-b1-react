@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f7fa;
+    color: #1a2235;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; }
+  #root { min-height: 100vh; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 border-0 rounded-lg px-3.5
+           min-h-[44px] cursor-pointer text-sm font-medium transition-all duration-150
+           touch-manipulation select-none whitespace-nowrap;
+  }
+  .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800; }
+  .btn-ghost   { @apply bg-blue-50 text-blue-600 hover:bg-blue-100; }
+  .btn-green   { @apply bg-emerald-100 text-emerald-800 hover:bg-emerald-200; }
+  .btn-gray    { @apply bg-gray-100 text-gray-600 hover:bg-gray-200; }
+  .btn-danger  { @apply bg-red-100 text-red-600 hover:bg-red-200; }
+  .btn-amber   { @apply bg-amber-100 text-amber-800 hover:bg-amber-200 border border-amber-200; }
+  .btn-indigo  { @apply bg-indigo-100 text-indigo-700 font-semibold hover:bg-indigo-200; }
+  .btn-sm      { @apply min-h-[36px] text-xs px-3; }
+
+  .card { @apply bg-white rounded-2xl p-4 shadow-sm mb-3; }
+
+  .input {
+    @apply w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base font-sans
+           focus:outline-none focus:border-blue-500 transition-colors min-h-[44px]
+           bg-white;
+  }
+  .textarea {
+    @apply w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base font-sans
+           focus:outline-none focus:border-blue-500 transition-colors resize-y min-h-[90px];
+  }
+  select.input { @apply cursor-pointer; }
+
+  .chip {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 text-slate-200 whitespace-nowrap;
+  }
+
+  .nav-btn {
+    @apply flex items-center gap-2 w-full bg-transparent border-0 rounded-lg px-2.5
+           font-sans text-sm font-medium text-gray-600 cursor-pointer text-left transition-all
+           hover:bg-slate-100 hover:text-slate-900 min-h-[44px] touch-manipulation;
+  }
+  .nav-btn.active { @apply bg-blue-600 text-white font-semibold; }
+
+  .cat-btn {
+    @apply flex items-center gap-1.5 w-full bg-transparent border-0 rounded-lg px-2
+           font-sans text-[0.82rem] font-medium text-slate-500 cursor-pointer text-left
+           transition-all hover:bg-slate-50 hover:text-slate-900 min-h-[40px] touch-manipulation;
+  }
+  .cat-btn.active { @apply bg-blue-50 text-blue-600 font-semibold; }
+
+  .filter-chip {
+    @apply inline-flex items-center border border-gray-200 bg-white px-3.5 py-1.5 rounded-full
+           cursor-pointer text-[0.82rem] font-medium transition-all min-h-[36px]
+           hover:border-blue-500 hover:text-blue-600 touch-manipulation;
+  }
+  .filter-chip.active { @apply bg-blue-600 text-white border-blue-600; }
+
+  .status-btn {
+    @apply border-0 px-3.5 py-2 rounded-full cursor-pointer text-sm font-medium
+           transition-all bg-gray-100 text-gray-600 min-h-[40px] touch-manipulation;
+  }
+  .status-btn.active-new      { @apply bg-amber-100 text-amber-800 font-semibold; }
+  .status-btn.active-learning { @apply bg-blue-100 text-blue-800 font-semibold; }
+  .status-btn.active-done     { @apply bg-emerald-100 text-emerald-800 font-semibold; }
+
+  .section-label {
+    @apply text-[0.65rem] font-bold uppercase tracking-widest text-slate-400 px-1.5 mb-1 mt-4;
+  }
+}
