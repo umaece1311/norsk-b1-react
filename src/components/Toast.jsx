@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 let _showToast = null
 
@@ -28,8 +28,8 @@ export function ToastContainer() {
     <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[500] flex flex-col gap-2 pointer-events-none">
       {toasts.map(t => (
         <div key={t.id}
-          className="bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg
-                     animate-in fade-in slide-in-from-bottom-2 duration-200 whitespace-nowrap">
+          className="bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg whitespace-nowrap"
+          style={{animation: 'toastIn 0.2s ease-out'}}>
           {t.msg}
         </div>
       ))}

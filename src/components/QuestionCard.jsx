@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import { useAuthStore } from '../store/useAuthStore'
 import { translate } from '../lib/translation'
@@ -48,8 +48,8 @@ function TransPanel({ q, myAnswer }) {
     if (t === 'sa') doTranslate('sa', q.a)
   }
 
-  // Auto-translate on first open
-  useState(() => { doTranslate('q', q.q) }, [])
+  // Auto-translate question on first open
+  useEffect(() => { doTranslate('q', q.q) }, [])
 
   const tabs = [
     { key:'q',  label:'🇳🇴 Question' },
@@ -285,6 +285,13 @@ export default function QuestionCard({ q, opts = {} }) {
   const [showSample, setShowSample]   = useState(false)
   const [localAnswer, setLocalAnswer] = useState(answers[q.id] || '')
   const autoSaveRef = useRef(null)
+
+  // Sync local answer if cloud data loads after initial render
+  useEffect(() => {
+    if (answers[q.id] !== undefined && answers[q.id] !== localAnswer) {
+      setLocalAnswer(answers[q.id])
+    }
+  }, [answers[q.id]])
 
   const qStatus = status[q.id] || 'new'
   const inReview = !!reviewMarked[q.id]

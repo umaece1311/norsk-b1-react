@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useEffect } from 'react'
 import { useAppStore } from '../store/useAppStore'
 import QuestionCard from '../components/QuestionCard'
 import { isDayOff, todayKey } from '../lib/utils'
@@ -60,19 +60,18 @@ export default function TodayPage() {
   const { allQuestions, todayIds, todayDate, setTodayIds, answers, status, timestamps, setActiveTab } = useAppStore()
   const qs = allQuestions()
 
-  // Get or create today's questions
-  const todayQs = useMemo(() => {
+  // Generate today's questions when date changes or todayIds is empty
+  useEffect(() => {
     const today = todayKey()
-    if (todayDate === today && todayIds.length) {
-      return todayIds.map(id => qs.find(q=>q.id===id)).filter(Boolean)
-    }
-    // Pick 5 random questions weighted toward 'new' and 'learning'
+    if (todayDate === today && todayIds.length) return
     const pool = qs.filter(q => status[q.id] !== 'done')
-    const pick = pool.length >= 5 ? pool.sort(()=>Math.random()-0.5).slice(0,5) : pool
-    const ids = pick.map(q=>q.id)
-    setTodayIds(ids, today)
-    return pick
-  }, [todayDate])
+    const pick = pool.length >= 5 ? [...pool].sort(() => Math.random() - 0.5).slice(0, 5) : pool
+    setTodayIds(pick.map(q => q.id), today)
+  }, [todayDate, todayIds.length])
+
+  const todayQs = useMemo(() => {
+    return todayIds.map(id => qs.find(q => q.id === id)).filter(Boolean)
+  }, [todayIds, qs.length])
 
   const done  = qs.filter(q=>answers[q.id]?.trim()).length
   const total = qs.length
@@ -86,7 +85,7 @@ export default function TodayPage() {
           <div className="text-sm text-slate-400">{new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
         </div>
         <button className="btn btn-primary"
-          onClick={() => { setTodayIds([], ''); useAppStore.getState().setTodayIds([],'')}}>
+          onClick={() => setTodayIds([], '')}>
           🔀 New Questions
         </button>
       </div>
