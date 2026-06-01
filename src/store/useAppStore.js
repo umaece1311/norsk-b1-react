@@ -48,7 +48,8 @@ export const useAppStore = create(
 
       toggleReview: (id) => set(s => {
         const next = { ...s.reviewMarked }
-        if (next[id]) delete next[id]; else next[id] = true
+        if (next[id]) delete next[id]
+        else next[id] = true
         return { reviewMarked: next }
       }),
 

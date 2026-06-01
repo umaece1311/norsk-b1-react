@@ -31,7 +31,7 @@ export default function Layout({ children }) {
   const qs = allQuestions()
   const total = qs.length
   const done  = qs.filter(q => answers[q.id]?.trim()).length
-  const reviewCount = Object.keys(reviewMarked).length
+  const reviewCount = Object.values(reviewMarked).filter(Boolean).length
 
   const oneWeekAgo = new Date(Date.now() - 7*24*60*60*1000).toISOString()
   const streak = (() => {
@@ -185,7 +185,7 @@ export default function Layout({ children }) {
           <div className="w-9 h-1 bg-gray-200 rounded mx-auto mt-3 mb-3" />
           <div className="px-4 pb-4 flex flex-col gap-1">
             {[
-              {tab:'review',    label:'🔄 Weekly Review'},
+              {tab:'review',    label: reviewCount > 0 ? `🔄 Weekly Review (${reviewCount})` : '🔄 Weekly Review'},
               {tab:'progress',  label:'📊 Progress'},
               {tab:'examguide', label:'🎓 Exam Guide'},
               {tab:'add',       label:'➕ Add Question'},
