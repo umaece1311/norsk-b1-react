@@ -343,20 +343,7 @@ export default function QuestionCard({ q, opts = {} }) {
         value={localAnswer}
         onChange={e => onAnswerChange(e.target.value)} />
 
-      {/* Sample answer */}
-      {q.a && (
-        <div className="mt-2 border border-slate-200 rounded-xl overflow-hidden">
-          <button onClick={() => setShowSample(s => !s)}
-            className="flex items-center gap-2 w-full px-3 py-2.5 bg-slate-50 hover:bg-slate-100
-                       text-sm font-medium text-slate-600 cursor-pointer border-0 text-left transition-colors">
-            <span>📖 PDF Sample Answer</span>
-            <span className="ml-auto">{showSample ? '▲' : '▼'}</span>
-          </button>
-          {showSample && <div className="px-3 py-2.5 text-sm text-slate-700 leading-relaxed">{q.a}</div>}
-        </div>
-      )}
-
-      {/* Action row */}
+      {/* Action row — always immediately below textarea, nothing between */}
       <div className="flex flex-wrap gap-2 mt-3">
         <button className="btn btn-primary" onClick={saveNow}>💾 Save</button>
         <button className="btn btn-ghost" onClick={() => setShowTrans(s => !s)}>
@@ -373,6 +360,23 @@ export default function QuestionCard({ q, opts = {} }) {
           🔖 {inReview ? 'In Review' : 'Add to Review'}
         </button>
       </div>
+
+      {/* Sample answer — below action row so it never overlaps buttons */}
+      {q.a && (
+        <div className="mt-3 border border-slate-200 rounded-xl">
+          <button onClick={() => setShowSample(s => !s)}
+            className="flex items-center gap-2 w-full px-3 py-2.5 bg-slate-50 hover:bg-slate-100
+                       text-sm font-medium text-slate-600 cursor-pointer border-0 rounded-xl text-left transition-colors">
+            <span>📖 PDF Sample Answer</span>
+            <span className="ml-auto text-slate-400">{showSample ? '▲' : '▼'}</span>
+          </button>
+          {showSample && (
+            <div className="px-3 pb-3 pt-1 text-sm text-slate-700 leading-relaxed border-t border-slate-200">
+              {q.a}
+            </div>
+          )}
+        </div>
+      )}
 
       {showTrans && <TransPanel q={q} myAnswer={localAnswer} />}
       {showPron  && <PronPanel  q={q} myAnswer={localAnswer} />}
