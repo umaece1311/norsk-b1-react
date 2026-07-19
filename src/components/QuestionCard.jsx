@@ -306,10 +306,14 @@ export default function QuestionCard({ q, opts = {} }) {
     }, 1500)
   }
 
-  function saveNow() {
+  async function saveNow() {
     setAnswer(q.id, localAnswer)
-    writeCloud()
-    showToast('💾 Saved!')
+    try {
+      await writeCloud()
+      showToast('💾 Saved!')
+    } catch {
+      showToast('⚠️ Saved locally — cloud sync failed')
+    }
   }
 
   return (

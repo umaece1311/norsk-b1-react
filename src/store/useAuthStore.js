@@ -89,17 +89,28 @@ export const useAuthStore = create((set, get) => ({
     }
   },
 
-  writeCloud: async (uid) => {
-    uid = uid || get().user?.uid
-    if (!uid) return
-    set({ syncDot: 'pending' })
-    try {
-      const data = useAppStore.getState().getCloudSaveData()
-      await setDoc(doc(db, 'users', uid, 'data', 'state'), data, { merge: true })
-      set({ syncDot: 'ok' })
-      setTimeout(() => set({ syncDot: 'idle' }), 3000)
-    } catch {
-      set({ syncDot: 'err' })
+  // Serializes concurrent writeCloud() calls so saves triggered from different
+  // question cards can't race and overwrite each other out of order.
+  _writeChain: Promise.resolve(),
+
+  writeCloud: (uid) => {
+    const run = async () => {
+      uid = uid || get().user?.uid
+      if (!uid) return
+      set({ syncDot: 'pending' })
+      try {
+        const data = useAppStore.getState().getCloudSaveData()
+        await setDoc(doc(db, 'users', uid, 'data', 'state'), data, { merge: true })
+        set({ syncDot: 'ok' })
+        setTimeout(() => set({ syncDot: 'idle' }), 3000)
+      } catch (e) {
+        console.error('writeCloud failed:', e)
+        set({ syncDot: 'err' })
+        throw e
+      }
     }
+    const chain = get()._writeChain.then(run, run)
+    set({ _writeChain: chain.catch(() => {}) })
+    return chain
   },
 }))
