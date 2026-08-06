@@ -12,6 +12,7 @@ export const useAppStore = create(
       status:       {},   // id → 'new'|'learning'|'done'
       timestamps:   {},   // id → ISO string
       reviewMarked: {},   // id → true
+      favourites:   {},   // id → true
       customQs:     [],
       vocab:        {},
       hiddenQBIds:  [],
@@ -51,6 +52,13 @@ export const useAppStore = create(
         if (next[id]) delete next[id]
         else next[id] = true
         return { reviewMarked: next }
+      }),
+
+      toggleFavourite: (id) => set(s => {
+        const next = { ...s.favourites }
+        if (next[id]) delete next[id]
+        else next[id] = true
+        return { favourites: next }
       }),
 
       addCustomQ: (q) => set(s => {

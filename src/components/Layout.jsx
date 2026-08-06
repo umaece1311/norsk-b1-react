@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { tab: 'examguide', label: 'Exam Guide',icon: '🎓' },
   { tab: 'study',     label: 'Study',     icon: '🎓' },
   { tab: 'review',    label: 'Review',    icon: '🔄' },
+  { tab: 'favourites',label: 'Favourites',icon: '⭐' },
   { tab: 'progress',  label: 'Progress',  icon: '📊' },
   { tab: 'vocab',     label: 'Vocabulary',icon: '📖' },
   { tab: 'add',       label: 'Add Q',     icon: '➕' },
@@ -26,12 +27,13 @@ export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const { user, signIn, signOut, syncDot, isOwner } = useAuthStore()
-  const { activeTab, setActiveTab, setFilter, activeCat, allQuestions, answers, timestamps, reviewMarked } = useAppStore()
+  const { activeTab, setActiveTab, setFilter, activeCat, allQuestions, answers, timestamps, reviewMarked, favourites } = useAppStore()
 
   const qs = allQuestions()
   const total = qs.length
   const done  = qs.filter(q => answers[q.id]?.trim()).length
   const reviewCount = Object.values(reviewMarked).filter(Boolean).length
+  const favouritesCount = Object.values(favourites).filter(Boolean).length
 
   const oneWeekAgo = new Date(Date.now() - 7*24*60*60*1000).toISOString()
   const streak = (() => {
@@ -116,6 +118,7 @@ export default function Layout({ children }) {
               {n.icon} {n.label}
               {n.tab === 'questions' && <span className="ml-auto text-[0.68rem] font-bold px-1.5 py-0.5 rounded-full bg-black/10">{total}</span>}
               {n.tab === 'review' && reviewCount > 0 && <span className="ml-auto text-[0.68rem] font-bold px-1.5 py-0.5 rounded-full bg-black/10">{reviewCount}</span>}
+              {n.tab === 'favourites' && favouritesCount > 0 && <span className="ml-auto text-[0.68rem] font-bold px-1.5 py-0.5 rounded-full bg-black/10">{favouritesCount}</span>}
             </button>
           ))}
           {isOwner && (
@@ -186,6 +189,7 @@ export default function Layout({ children }) {
           <div className="px-4 pb-4 flex flex-col gap-1">
             {[
               {tab:'review',    label: reviewCount > 0 ? `🔄 Weekly Review (${reviewCount})` : '🔄 Weekly Review'},
+              {tab:'favourites',label: favouritesCount > 0 ? `⭐ Favourites (${favouritesCount})` : '⭐ Favourites'},
               {tab:'progress',  label:'📊 Progress'},
               {tab:'examguide', label:'🎓 Exam Guide'},
               {tab:'add',       label:'➕ Add Question'},

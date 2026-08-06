@@ -277,7 +277,7 @@ function PronPanel({ q, myAnswer }) {
 
 // ── Main QuestionCard ────────────────────────────────────────────────────────
 export default function QuestionCard({ q, opts = {} }) {
-  const { answers, status, reviewMarked, setAnswer, setStatus, toggleReview } = useAppStore()
+  const { answers, status, reviewMarked, favourites, setAnswer, setStatus, toggleReview, toggleFavourite } = useAppStore()
   const { writeCloud } = useAuthStore()
 
   const [showTrans, setShowTrans]     = useState(false)
@@ -295,6 +295,7 @@ export default function QuestionCard({ q, opts = {} }) {
 
   const qStatus = status[q.id] || 'new'
   const inReview = !!reviewMarked[q.id]
+  const isFavourite = !!favourites[q.id]
   const catColors = CAT_COLORS[q.cat] || { bg:'#f1f5f9', text:'#334155' }
 
   function onAnswerChange(text) {
@@ -325,6 +326,12 @@ export default function QuestionCard({ q, opts = {} }) {
           <span className="badge bg-slate-100 text-slate-600">{EXAM_LABELS[q.examType]}</span>
         )}
         <span className="text-xs text-slate-400 font-mono">#{q.id}</span>
+        <button
+          onClick={() => { toggleFavourite(q.id); writeCloud() }}
+          title={isFavourite ? 'Remove from Favourites' : 'Add to Favourites'}
+          className="ml-auto bg-transparent border-0 text-xl leading-none cursor-pointer p-0">
+          {isFavourite ? '⭐' : '☆'}
+        </button>
       </div>
 
       <p className="font-['Fraunces'] text-base leading-relaxed text-slate-800 mb-3">{q.q}</p>

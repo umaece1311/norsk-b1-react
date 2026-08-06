@@ -9,6 +9,7 @@ import TodayPage    from './pages/TodayPage'
 import QuestionsPage from './pages/QuestionsPage'
 import StudyPage    from './pages/StudyPage'
 import ReviewPage   from './pages/ReviewPage'
+import FavouritesPage from './pages/FavouritesPage'
 import ProgressPage from './pages/ProgressPage'
 import VocabPage    from './pages/VocabPage'
 import AddPage      from './pages/AddPage'
@@ -20,6 +21,7 @@ const PAGES = {
   questions: QuestionsPage,
   study:     StudyPage,
   review:    ReviewPage,
+  favourites: FavouritesPage,
   progress:  ProgressPage,
   vocab:     VocabPage,
   add:       AddPage,
